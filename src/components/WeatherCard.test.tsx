@@ -40,11 +40,39 @@ describe("WeatherCard", () => {
   it("CA2.1-CA2.4: apresenta os dados observáveis do clima atual", () => {
     render(<WeatherCard data={weather} />);
 
-    const card = screen.getByLabelText("Clima atual para São Paulo");
+    const card = screen.getByRole("region", {
+      name: "Clima atual para São Paulo",
+    });
     expect(card).toHaveTextContent("24°C");
     expect(card).toHaveTextContent("Sensação: 25°C");
     expect(card).toHaveTextContent("Principalmente limpo");
     expect(card).toHaveTextContent("Vento: 10 km/h");
     expect(card).toHaveTextContent("Umidade: 62%");
+  });
+
+  it("CA5.1-CA5.3: apresenta sete dias com data, temperaturas e condição WMO", () => {
+    render(<WeatherCard data={weather} />);
+
+    const forecast = screen.getByRole("region", {
+      name: "Previsão de 7 dias para São Paulo",
+    });
+    const days = screen.getAllByRole("listitem");
+    const expectedDays = [
+      ["03/12/2026", "Céu limpo", "Máx. 27°C", "Mín. 18°C"],
+      ["04/12/2026", "Principalmente limpo", "Máx. 28°C", "Mín. 19°C"],
+      ["05/12/2026", "Parcialmente nublado", "Máx. 26°C", "Mín. 17°C"],
+      ["06/12/2026", "Chuva fraca", "Máx. 25°C", "Mín. 16°C"],
+      ["07/12/2026", "Chuva moderada", "Máx. 24°C", "Mín. 15°C"],
+      ["08/12/2026", "Tempestade", "Máx. 23°C", "Mín. 14°C"],
+      ["09/12/2026", "Encoberto", "Máx. 22°C", "Mín. 13°C"],
+    ];
+
+    expect(days).toHaveLength(7);
+    for (const [index, day] of days.entries()) {
+      expect(forecast).toContainElement(day);
+      for (const value of expectedDays[index]) {
+        expect(day).toHaveTextContent(value);
+      }
+    }
   });
 });

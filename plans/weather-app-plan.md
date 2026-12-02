@@ -92,3 +92,13 @@ representam o mesmo dia.
 
 A cobertura de F2 permanece nos testes existentes de serviço, componente e
 E2E para detectar regressão do clima atual.
+
+## Iteração por feedback
+
+- **Comando e sintoma:** `pnpm lint` apontou somente diferenças de formatação do Biome em `src/components/WeatherCard.tsx`; os testes de componente, a suíte unitária e o build passaram.
+- **Hipótese:** o comportamento implementado está correto; o componente novo não segue a formatação automática do repositório.
+- **Decisão mínima:** aplicar o formatador Biome ao componente, sem alterar comportamento, contrato ou escopo de T10.
+- **Artefatos derivados:** somente `src/components/WeatherCard.tsx` e sua evidência de teste; spec e tasks permanecem inalteradas.
+- **Revalidação esperada:** executar `pnpm lint`, `pnpm test src/components/WeatherCard.test.tsx`, `pnpm test` e `pnpm build`.
+- **Feedback adicional:** `pnpm validate:sdd full` sinalizou que `e2e/search.spec.ts` ainda não referencia CA5.1. A hipótese é que a evidência E2E pertence a T11, ainda não executada; a decisão é manter E2E fora de T10 e repetir a validação completa depois do Step 7.
+- **Nova iteração:** após ampliar as asserções para cobrir os sete dias, `pnpm lint` apontou `noForEach` no teste. A decisão mínima é usar `for...of` no mesmo teste, sem alterar comportamento; depois repetir lint e o teste de componente.

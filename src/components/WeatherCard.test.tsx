@@ -20,6 +20,20 @@ const weather: WeatherData = {
     wind_speed_10m: 10,
     relative_humidity_2m: 62,
   },
+  daily: {
+    time: [
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+    ],
+    temperature_2m_max: [27, 28, 26, 25, 24, 23, 22],
+    temperature_2m_min: [18, 19, 17, 16, 15, 14, 13],
+    weather_code: [0, 1, 2, 61, 63, 95, 3],
+  },
 };
 
 describe("WeatherCard", () => {
